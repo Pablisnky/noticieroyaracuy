@@ -29,11 +29,16 @@ class SubastaController extends Controller
     
     private $Comprimir;
     private $Servidor;
+    private $TelefonoContacto;
     
     public function __construct(){        
         
         // metodo en Traits ServidorUse
         $this->Servidor = $this->conexionServidor(); 
+        
+        // Solicita el telefono de contacto del administrador del portal
+        $this->TelefonoContacto = $this->cellphone();
+        // return $TelefonoContacto;
     }
     
     // Muestra la ventana modal de promocion de lanzamiento
@@ -45,39 +50,39 @@ class SubastaController extends Controller
     // Muestra las pantalla de presentación de la sección de subasta  
     public function index(): View
     {                         
-        // Solicita el telefono de contacto del administrador del portal
-        $TelefonoContacto = $this->cellphone();
-        // return $TelefonoContacto; 
-
-        return view('centroArte.subasta.InicioSubasta_V',[
-            'telefonoContacto' => $TelefonoContacto
-        ]); 
-    }
-
-    // Muestra las subastadas vigentes   
-    public function subastasVigentes(): View
-    {             
-        // Se CONSULTAN datos generales de las subastas vigentes
+        // Se CONSULTAN datos generales de las subastas vigentes 
         $Subasta = Subasta_M::
             select('subasta.ID_Subasta', 'fechaInicioSubasta','fechaCulminaSubasta','descripcionSubasta','NombreArchivoObraSubasta')
             ->join('imagenessubasta','subasta.ID_Subasta','=','imagenessubasta.ID_Subasta')
             ->where('imagenPrincipalSubasta','=', 1) 
             ->get();
-            // return $Subasta; 
-            
-        // Solicita el telefono de contacto del administrador del portal
-        $TelefonoContacto = $this->cellphone();
-        // return $TelefonoContacto; 
+            // return $Subasta;
 
-        return view('centroArte.subasta.subasta_V',[
-            'subasta' => $Subasta,
-            // 'obrasSubastas' => $ObrasSubastas,
-            'telefonoContacto' => $TelefonoContacto
+        return view('centroArte.subasta.subastas_V',[
+            'telefonoContacto' => $this->TelefonoContacto,
+            'subastas' => $Subasta
         ]); 
     }
 
-    // Muestra el catalogo de todos las obras de una subasta especifica  
-    public function detalleSubasta($ID_Subasta): View
+    // Muestra las subastas actuales
+    public function subastas(): View
+    {                         
+        // Se CONSULTAN datos generales de las subastas vigentes 
+        $Subasta = Subasta_M::
+            select('subasta.ID_Subasta', 'fechaInicioSubasta','fechaCulminaSubasta','descripcionSubasta','NombreArchivoObraSubasta')
+            ->join('imagenessubasta','subasta.ID_Subasta','=','imagenessubasta.ID_Subasta')
+            ->where('imagenPrincipalSubasta','=', 1) 
+            ->get();
+            // return $Subasta;
+
+        return view('centroArte.subasta.InicioSubasta_V',[
+            'telefonoContacto' => $this->TelefonoContacto,
+            'subastas' => $Subasta
+        ]); 
+    }
+
+    // Muestra el catalogo de todos las obras de una subasta especifica  : View
+    public function detalleSubasta($ID_Subasta)
     {             
         // Se CONSULTAN las obras que pertenecen a una subastas, tengan o no tengan pujas activas
         // $ObrasSubastas = ImagenesSubasta_M::
@@ -121,7 +126,6 @@ class SubastaController extends Controller
         })
         ->leftJoin('suscriptores', 'subastapuja.ID_Suscriptor', '=', 'suscriptores.ID_Suscriptor')
         ->get();
-            
         // return $ObrasSubastas;
 
         // Solicita el telefono de contacto del administrador del portal

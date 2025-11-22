@@ -21,15 +21,28 @@
 
         <div class="contenedor_13 cont_suscrip_productos-13"> 
             
-            @php($Contador = 1)
+            @php
+                $Contador = 1;
+
+                // Obtener el conteo total de la colección
+                $totalItems = $obras->count();
+            @endphp
+
             @foreach($obras as $Arr) 
+                @php                    
+                    // 2. 🔑 CALCULAR EL NÚMERO DESCENDENTE
+                    // La fórmula es: Total de Elementos - Índice del Bucle (que es el contador ascendente - 1)
+                    // O más directo: Total de Elementos - (Contador Ascendente - 1)
+                    $numeroDescendente = $totalItems - ($Contador - 1);
+                    
+                @endphp
                 
                 <div class="contenedor_95" id="{{ $Arr->ID_ImagenMuseo }}">
 
                     <!-- IMAGEN OBRA -->
                     <div class="contenedor_9 Default_pointer">
                         <div class="contenedor_142" style="background-image: url('{{ asset('/images/centroArte/museo/sala_' . $Arr->ID_Sala . '/' . $Arr->ID_Exposicion . '/' .$Arr->NombreArchivoImagenSala) }}')">
-                        <input class="input_14 borde_1" type="text" value="{{ $Contador }}"/>
+                        <input class="input_14 borde_1" type="text" value="{{ $numeroDescendente }}"/>
                         </div>
                     </div>
 

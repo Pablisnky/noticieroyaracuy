@@ -159,8 +159,8 @@ Route::get("centroArte/expresionVisual", [ExpresionVisualController::class, 'ind
 
 // MuseoController ******************************************************
 Route::get("centroArte/museo", [MuseoController::class, 'index'])->name('Museo'); 
-// Route::get("centroArte/museo/antesala/{id_exposicion}", [MuseoController::class, 'sala'])->name('museo.Sala');
-// Route::get("centroArte/museo/sala/{id_exposicion}", [MuseoController::class, 'muestraSala'])->name('museo.VisitaSala');
+Route::get("centroArte/museo/antesala/{id_exposicion}", [MuseoController::class, 'sala'])->name('museo.Sala');
+Route::get("centroArte/museo/sala/{id_exposicion}", [MuseoController::class, 'muestraSala'])->name('museo.VisitaSala');
 // // desde E_ObrasEnSalaMuseo.js con ruta absoluta escrita explicitamente porque se necesita un parametro para pasar a la respuesta de la funcion
 // Route::get("centroArte/museo/sala/obra/{id_sala}/{id_obra}", [MuseoController::class, 'detalleObraSalaMuseo']); 
 // // via Ajax desde A_DetalleObra.js
@@ -168,9 +168,8 @@ Route::get("centroArte/museo", [MuseoController::class, 'index'])->name('Museo')
 
 // SubastaController ******************************************************  
 Route::get("centroArte/subastas", [SubastaController::class, 'index'])->name('Subastas'); 
-// Route::get("centroArte/subastaVigente", [SubastaController::class, 'subastasVigentes'])->name('SubastasVigentes');
-Route::get("centroArte/subasta/modalPromocion", [SubastaController::class, 'modalPromocion'])->name('ModalPromocion');
-// Route::get("centroArte/subasta/{id_subasta}", [SubastaController::class, 'detalleSubasta'])->name('DetalleSubasta');
+Route::get("centroArte/subastas/vigentes", [SubastaController::class, 'subastas'])->name('subasta.inicio'); 
+Route::get("centroArte/subasta/{id_subasta}", [SubastaController::class, 'detalleSubasta'])->name('DetalleSubasta');
 // // desde E_ObrasSubastada.js con ruta absoluta escrita explicitamente porque se necesita un parametro para pasar a la respuesta de la funcion
 // Route::get("centroArte/subasta/detalleObrasubasta/{id_subasta}/{id_obra}", [SubastaController::class, 'detalleObraSubasta'])->name('DetalleObraSubasta');  
 // // via Ajax   
@@ -181,6 +180,7 @@ Route::get("centroArte/subasta/modalPromocion", [SubastaController::class, 'moda
 // Route::get('centroArte/subasta/invitacion/postulacion', [SubastaController::class, 'invitacionSubasta'])->name('subasta.invitacion');
 // Route::get('centroArte/subasta/invitacion/formulario', [SubastaController::class, 'formularioPostulacion'])->name('subasta.formulario');
 // Route::post('centroArte/subasta/form/postulacion/', [SubastaController::class, 'store'])->name('subasta.store');
+Route::get("centroArte/subasta/modalPromocion", [SubastaController::class, 'modalPromocion'])->name('ModalPromocion');
  
 // // EventosController ********************************************************** 
 Route::get("eventos", [EventosController::class, 'index'])->name('Eventos');
@@ -301,16 +301,16 @@ Route::get('panelPeriodista', [PanelPeriodistaController::class, 'index'])->name
 // Route::get('panelPeriodista/noticias/Generales/{pagina?}', [PanelPeriodistaController::class, 'not_Generales'])->name('NoticiasGenerales');
 // Route::get('panelPeriodista/redSocial/{id_noticia}', [PanelPeriodistaController::class, 'instagram'])->name('Instagram'); 
 
-// // PanelMuseoController *************************************************
+// PanelMuseoController *************************************************
 Route::get('panelMuseo/', [PanelMuseoController::class, 'index'])->name('MuseoPanel'); 
-// Route::get("panelMuseo/agregarObra/{id_sala}/{id_exposicion}", [PanelMuseoController::class, 'CargarObras'])->name('AgregarObraMuseo');  
-// Route::post("panelMuseo/recibeMuestra", [PanelMuseoController::class, 'recibeMuestra'])->name('RecibeMuestra');
-// Route::post("panelMuseo/obraAgregar", [PanelMuseoController::class, 'recibeObraAGregar'])->name('RecibeObraMuseo'); 
-// Route::get('panelMuseo/sala/{id_sala}/{id_exposicion}', [PanelMuseoController::class, 'verSala'])->name('VerSala');  
-// Route::get('panelMuseo/muestras', [PanelMuseoController::class, 'abrirMuestra'])->name('AbrirMuestraMuseo');  
-// Route::get("panelMuseo/actualizar/{id_obra}", [PanelMuseoController::class, 'actualizarObra'])->name('ActualizarObraMuseo');
-// Route::get('panelMuseo/eliminaObra/{id_obra}', [PanelMuseoController::class, 'eliminar_obra'])->name('EliminarObraMuseo'); 
-// Route::put('panelMuseo/recibeObra/actualizar', [PanelMuseoController::class, 'recibe_actualizarObra'])->name('RecibeActualizarObraMuseo');
+Route::get("panelMuseo/agregarObra/{id_sala}/{id_exposicion}", [PanelMuseoController::class, 'CargarObras'])->name('AgregarObraMuseo');  
+Route::post("panelMuseo/recibeMuestra", [PanelMuseoController::class, 'recibeMuestra'])->name('RecibeMuestra');
+Route::post("panelMuseo/obraAgregar", [PanelMuseoController::class, 'recibeObraAGregar'])->name('RecibeObraMuseo'); 
+Route::get('panelMuseo/sala/{id_sala}/{id_exposicion}', [PanelMuseoController::class, 'verSala'])->name('VerSala');  
+Route::get('panelMuseo/muestras', [PanelMuseoController::class, 'abrirMuestra'])->name('AbrirMuestraMuseo');  
+Route::get("panelMuseo/actualizar/{id_obra}", [PanelMuseoController::class, 'actualizarObra'])->name('ActualizarObraMuseo');
+Route::get('panelMuseo/eliminaObra/{id_obra}', [PanelMuseoController::class, 'eliminar_obra'])->name('EliminarObraMuseo'); 
+Route::put('panelMuseo/recibeObra/actualizar', [PanelMuseoController::class, 'recibe_actualizarObra'])->name('RecibeActualizarObraMuseo');
 
 // // PanelExpresionController *************************************************
 Route::get('panelExpresion/', [PanelExpresionController::class, 'index'])->name('PanelExpresion');  

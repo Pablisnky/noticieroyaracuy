@@ -117,13 +117,13 @@ class PanelMuseoController extends Controller
     {        
         // Recibe datos de la muestrra que se va a cargar en la sala
         $RecibeMuestra = [
-            'nombreExposicion' => $Request->input('nombreMuestra'),
-            'TextoEspacio' => $Request->input('textoEspacio'),
             'ID_Sala' => $Request->input('sala'),
+            'nombreExposicion' => $Request->input('nombreMuestra'),
+            'autorExposicion' => $Request->input('autorExposicion'),
+            'texto_rrss' => $Request->input('textoEspacio'),
             'fechaInicio' => $Request->input('fechaInicio'),
             'fechaCulmina' => $Request->input('fechaCulmina'),
             'serieObra' => $Request->input('serieObra'), 
-            'autorExposicion' => $Request->input('autorExposicion')
         ];
 
         // echo '<pre>';
@@ -189,17 +189,14 @@ class PanelMuseoController extends Controller
                 $Sala = 'sala_5'; /* Lobby */
                 break;
         }
-
-        // Se genera el directorio que contendra las imagenes de la muestra recien creada
-        // Se especifica la ruta donde se guardaran las obras del museo
-
-        // local
-        // $Directorio_destino = $_SERVER['DOCUMENT_ROOT'] . '/proyectos/noticieroyaracuy/public/images/centroArte/museo/' . $Sala . '/' . $ID_Exposicion;
-        // return $Directorio_destino;  
-
-        // remoto
-        $Directorio_destino = $_SERVER['DOCUMENT_ROOT'] . '/images/centroArte/museo/' . $Sala . '/' . $ID_Exposicion . '/'; 
-        // return $Directorio_destino;
+       
+        // Se especifica la ruta donde se guardaran las obras de la muestra recien creada  
+        if($this->Servidor == 'Remoto'){  
+            $Directorio_destino = $_SERVER['DOCUMENT_ROOT'] . '/images/centroArte/museo/' . $Sala . '/'. $ID_Exposicion . '/'; 
+        }
+        else{// usar en local                    
+            $Directorio_destino = $_SERVER['DOCUMENT_ROOT'] . '/proyectos/noticieroyaracuy/public/images/centroArte/museo/'  . $Sala . '/'. $ID_Exposicion . '/'; 
+        }
 
         //Se crea el directorio (sino existe) donde iran las obras de la subasta
         if(!file_exists($Directorio_destino)){
@@ -207,11 +204,13 @@ class PanelMuseoController extends Controller
         }    
 
         // Se inserta dentro del directorio recien creado el achivo imagen.png que sera la imagen por defecto mientras la sala no tiene oras cargadas
-        // local
-        // $Directorio_origen = $_SERVER['DOCUMENT_ROOT'] . '/proyectos/noticieroyaracuy/public/images/';
         
-        // remoto
-        $Directorio_origen = $_SERVER['DOCUMENT_ROOT'] . '/images/'; 
+        if($this->Servidor == 'Remoto'){  
+            $Directorio_origen = $_SERVER['DOCUMENT_ROOT'] . '/images/'; 
+        }
+        else{// usar en local       
+            $Directorio_origen = $_SERVER['DOCUMENT_ROOT'] . '/proyectos/noticieroyaracuy/public/images/';
+        }        
         
         $Nombre_archivo = 'imagen.png';
 

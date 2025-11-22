@@ -17,7 +17,7 @@ class Museo_M extends Model
         'fechaCulmina', 
         'nombreExposicion', 
         'autorExposicion', 
-        'TextoEspacio'
+        'texto_rrss'
     ]; 
     protected $guarded = [
         'ID_Exposicion',
